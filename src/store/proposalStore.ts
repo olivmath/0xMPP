@@ -1,14 +1,35 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
-const useProposalStore = create(
+// Interfaces
+interface Proposal {
+  id: string;
+  name: string;
+  requiredSignatures: number;
+  signatures: string[];
+  createdAt: string;
+  qrCode: string;
+}
+
+interface ProposalStore {
+  proposals: Proposal[];
+  currentProposal: Proposal | null;
+  createProposal: (name: string, requiredSignatures: string) => Proposal;
+  signProposal: (proposalId: string, signerAddress: string) => void;
+  getProposalById: (id: string) => Proposal | undefined;
+  setCurrentProposal: (proposal: Proposal | null) => void;
+  getProposalProgress: (proposal: Proposal | null) => number;
+  isProposalComplete: (proposal: Proposal | null) => boolean;
+}
+
+const useProposalStore = create<ProposalStore>()(
   persist(
     (set, get) => ({
       proposals: [],
       currentProposal: null,
       
       // Criar nova proposta
-      createProposal: (name, requiredSignatures) => {
+      createProposal: (name: string, requiredSignatures: string): Proposal => {
         const newProposal = {
           id: Date.now().toString(),
           name,
@@ -27,7 +48,7 @@ const useProposalStore = create(
       },
       
       // Assinar proposta
-      signProposal: (proposalId, signerAddress) => {
+      signProposal: (proposalId: string, signerAddress: string): void => {
         set((state) => ({
           proposals: state.proposals.map(proposal => {
             if (proposal.id === proposalId) {
@@ -47,24 +68,24 @@ const useProposalStore = create(
       },
       
       // Buscar proposta por ID
-      getProposalById: (id) => {
+      getProposalById: (id: string): Proposal | undefined => {
         const { proposals } = get();
         return proposals.find(proposal => proposal.id === id);
       },
       
       // Definir proposta atual
-      setCurrentProposal: (proposal) => {
+      setCurrentProposal: (proposal: Proposal | null): void => {
         set({ currentProposal: proposal });
       },
       
       // Calcular progresso da proposta
-      getProposalProgress: (proposal) => {
+      getProposalProgress: (proposal: Proposal | null): number => {
         if (!proposal) return 0;
         return (proposal.signatures.length / proposal.requiredSignatures) * 100;
       },
       
       // Verificar se proposta está completa
-      isProposalComplete: (proposal) => {
+      isProposalComplete: (proposal: Proposal | null): boolean => {
         if (!proposal) return false;
         return proposal.signatures.length >= proposal.requiredSignatures;
       }

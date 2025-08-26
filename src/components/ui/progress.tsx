@@ -1,7 +1,12 @@
 import React from "react";
 import { cn } from "../../lib/utils";
 
-const Progress = React.forwardRef(({ className, value, ...props }, ref) => (
+interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
+  className?: string;
+  value?: number;
+}
+
+const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(({ className, value, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(

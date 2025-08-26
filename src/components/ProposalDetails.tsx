@@ -11,14 +11,35 @@ import { Progress } from './ui/progress';
 import { LoadingSpinner } from './ui/spinner';
 import { copyToClipboard } from '../lib/utils';
 
-const ProposalDetails = () => {
-  const { id } = useParams();
+// Interfaces
+interface Proposal {
+  id: string;
+  name: string;
+  requiredSignatures: number;
+  signatures: string[];
+  createdAt: string;
+  qrCode: string;
+}
+
+interface StatusInfo {
+  status: 'completed' | 'in-progress' | 'pending';
+  label: string;
+  variant: 'success' | 'warning' | 'pending';
+}
+
+const ProposalDetails: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { getProposalById, getProposalProgress } = useProposalStore();
-  const [qrCodeUrl, setQrCodeUrl] = useState('');
-  const [proposal, setProposal] = useState(null);
+  const { getProposalById } = useProposalStore();
+  const [qrCodeUrl, setQrCodeUrl] = useState<string>('');
+  const [proposal, setProposal] = useState<Proposal | null>(null);
 
   useEffect(() => {
+    if (!id) {
+      navigate('/proposals');
+      return;
+    }
+
     const foundProposal = getProposalById(id);
     if (!foundProposal) {
       navigate('/proposals');
@@ -37,46 +58,30 @@ const ProposalDetails = () => {
         light: '#ffffff'
       }
     })
-    .then(url => {
+    .then((url: string) => {
       setQrCodeUrl(url);
     })
-    .catch(err => {
-      console.error('Erro ao gerar QR Code:', err);
+    .catch(() => {
+      console.error('Erro ao gerar QR Code');
     });
   }, [id, getProposalById, navigate]);
 
   if (!proposal) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 flex items-center justify-center">
-        <LoadingSpinner text="Carregando proposta..." />
+        <LoadingSpinner className="" text="Carregando proposta..." />
       </div>
     );
   }
 
-  const progress = getProposalProgress(proposal);
-  const completedSegments = proposal.signatures.length;
-  const totalSegments = proposal.requiredSignatures;
-
-  const renderProgressBar = () => {
-    const segments = [];
-    for (let i = 0; i < totalSegments; i++) {
-      segments.push(
-        <div
-          key={i}
-          className={`progress-segment ${
-            i < completedSegments ? 'completed' : 'pending'
-          }`}
-        />
-      );
-    }
-    return <div className="progress-bar">{segments}</div>;
-  };
 
   const handleBack = () => {
     navigate('/proposals');
   };
 
-  const handleShare = async () => {
+  const handleShare = async (): Promise<void> => {
+    if (!proposal || !id) return;
+    
     const shareUrl = `${window.location.origin}/sign/${id}`;
     if (navigator.share) {
       try {
@@ -85,19 +90,18 @@ const ProposalDetails = () => {
           text: 'Clique para assinar esta proposta',
           url: shareUrl
         });
-      } catch (err) {
+      } catch {
         console.log('Compartilhamento cancelado');
       }
     } else {
-      const success = await copyToClipboard(shareUrl);
-      if (success) {
-        // Aqui você poderia mostrar um toast de sucesso
-        alert('Link copiado para a área de transferência!');
-      }
+      await copyToClipboard(shareUrl);
+      // Aqui você poderia mostrar um toast de sucesso
+      alert('Link copiado para a área de transferência!');
     }
   };
 
-  const getProposalStatus = () => {
+  const getProposalStatus = (): StatusInfo => {
+    if (!proposal) return { status: 'pending', label: 'Pendente', variant: 'pending' };
     const progressPercent = (proposal.signatures.length / proposal.requiredSignatures) * 100;
     if (progressPercent === 100) return { status: 'completed', label: 'Concluída', variant: 'success' };
     if (progressPercent >= 50) return { status: 'in-progress', label: 'Em Andamento', variant: 'warning' };
@@ -143,7 +147,7 @@ const ProposalDetails = () => {
                       {proposal.name}
                     </CardTitle>
                     <div className="flex items-center gap-2 mb-4">
-                      <Badge variant={statusInfo.variant}>
+                      <Badge variant={statusInfo.variant as 'success' | 'warning' | 'pending'}>
                         {statusInfo.status === 'completed' && <CheckCircle className="mr-1 h-3 w-3" />}
                         {statusInfo.status === 'in-progress' && <Clock className="mr-1 h-3 w-3" />}
                         {statusInfo.status === 'pending' && <Clock className="mr-1 h-3 w-3" />}
