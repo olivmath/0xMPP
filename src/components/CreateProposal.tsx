@@ -15,18 +15,18 @@ const CreateProposal = () => {
     name: '',
     requiredSignatures: ''
   });
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<any>({});
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (e: any) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev: any) => ({
       ...prev,
       [name]: value
     }));
     
     // Limpar erro quando usuário começar a digitar
     if (errors[name]) {
-      setErrors(prev => ({
+      setErrors((prev: any) => ({
         ...prev,
         [name]: ''
       }));
@@ -34,7 +34,7 @@ const CreateProposal = () => {
   };
 
   const validateForm = () => {
-    const newErrors = {};
+    const newErrors: any = {};
     
     if (!formData.name.trim()) {
       newErrors.name = 'Nome da proposta é obrigatório';
@@ -52,7 +52,7 @@ const CreateProposal = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: any) => {
     e.preventDefault();
     
     if (validateForm()) {
@@ -66,74 +66,59 @@ const CreateProposal = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-      <div className="container mx-auto px-4 py-8">
+    <div className="min-h-screen bg-gray-50">
+      <div className="container mx-auto px-6 py-12 max-w-2xl">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
-        >
+        <div className="mb-8">
           <Button
             variant="ghost"
             onClick={handleCancel}
-            className="mb-4 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+            className="mb-6 text-slate-600 hover:text-slate-900 hover:bg-gray-100 rounded-full"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
-            Voltar para Propostas
+            Voltar
           </Button>
           
           <div className="text-center">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full mb-4"
-            >
-              <FileText className="h-8 w-8 text-white" />
-            </motion.div>
-            <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100 mb-2">
+            <div className="inline-flex items-center justify-center w-12 h-12 bg-slate-100 rounded-full mb-4">
+              <FileText className="h-6 w-6 text-slate-600" />
+            </div>
+            <h1 className="text-2xl font-light text-slate-900 mb-2">
               Nova Proposta
             </h1>
-            <p className="text-slate-600 dark:text-slate-400">
+            <p className="text-slate-600 text-sm">
               Crie uma nova proposta para votação da comunidade
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Form Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="max-w-2xl mx-auto"
-        >
-          <Card className="shadow-xl border-0 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm">
-            <CardHeader className="text-center pb-6">
-              <CardTitle className="text-xl text-slate-900 dark:text-slate-100">
-                Detalhes da Proposta
-              </CardTitle>
-              <CardDescription className="text-slate-600 dark:text-slate-400">
-                Preencha as informações necessárias para criar sua proposta
-              </CardDescription>
-            </CardHeader>
+        <Card className="shadow-sm border-0 bg-white">
+          <CardHeader className="text-center pb-6">
+            <CardTitle className="text-lg font-medium text-slate-900">
+              Detalhes da Proposta
+            </CardTitle>
+            <CardDescription className="text-slate-600 text-sm">
+              Preencha as informações necessárias para criar sua proposta
+            </CardDescription>
+          </CardHeader>
             
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Nome da Proposta */}
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-slate-700 dark:text-slate-300">
+                  <label htmlFor="name" className="text-slate-700 dark:text-slate-300">
                     Nome da Proposta
-                  </Label>
+                  </label>
                   <div className="relative">
                     <FileText className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
-                    <Input
+                    <input
                       type="text"
                       id="name"
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
-                      className={`pl-10 ${errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''}`}
+                      className={`pl-10 w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent ${errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''}`}
                       placeholder="Digite o nome da proposta"
                     />
                   </div>
@@ -151,18 +136,18 @@ const CreateProposal = () => {
                 
                 {/* Número de Assinaturas */}
                 <div className="space-y-2">
-                  <Label htmlFor="requiredSignatures" className="text-slate-700 dark:text-slate-300">
+                  <label htmlFor="requiredSignatures" className="text-slate-700 dark:text-slate-300">
                     Número de Assinaturas Necessárias
-                  </Label>
+                  </label>
                   <div className="relative">
                     <Users className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
-                    <Input
+                    <input
                       type="number"
                       id="requiredSignatures"
                       name="requiredSignatures"
                       value={formData.requiredSignatures}
                       onChange={handleInputChange}
-                      className={`pl-10 ${errors.requiredSignatures ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''}`}
+                      className={`pl-10 w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent ${errors.requiredSignatures ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''}`}
                       placeholder="Ex: 3"
                       min="1"
                       max="10"
@@ -189,14 +174,14 @@ const CreateProposal = () => {
                     type="button"
                     variant="outline"
                     onClick={handleCancel}
-                    className="flex-1 border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700"
+                    className="flex-1 border-slate-300 text-slate-700 hover:bg-slate-50"
                   >
                     Cancelar
                   </Button>
                   
                   <Button
                     type="submit"
-                    className="flex-1 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+                    className="flex-1 bg-slate-900 hover:bg-slate-800 text-white shadow-sm hover:shadow-md transition-all duration-200"
                   >
                     <FileText className="mr-2 h-4 w-4" />
                     Criar Proposta
@@ -204,36 +189,7 @@ const CreateProposal = () => {
                 </div>
               </form>
             </CardContent>
-          </Card>
-        </motion.div>
-        
-        {/* Decorative Elements */}
-        <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-          <motion.div
-            animate={{
-              rotate: [0, 360],
-              scale: [1, 1.1, 1],
-            }}
-            transition={{
-              duration: 20,
-              repeat: Infinity,
-              ease: "linear"
-            }}
-            className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-r from-blue-400/20 to-indigo-400/20 rounded-full blur-3xl"
-          />
-          <motion.div
-            animate={{
-              rotate: [360, 0],
-              scale: [1, 1.2, 1],
-            }}
-            transition={{
-              duration: 25,
-              repeat: Infinity,
-              ease: "linear"
-            }}
-            className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-r from-indigo-400/20 to-purple-400/20 rounded-full blur-3xl"
-          />
-        </div>
+        </Card>
       </div>
     </div>
   );

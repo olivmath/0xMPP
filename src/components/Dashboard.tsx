@@ -1,10 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Shield, Users, FileText } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from './ui/button';
-import { Card, CardContent } from './ui/card';
-import { GridPattern } from './ui/grid-pattern';
 
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
@@ -13,89 +11,59 @@ const Dashboard: React.FC = () => {
     navigate('/proposals');
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.5 }
-    }
-  };
-
-  interface Feature {
-    icon: React.ComponentType<{ className?: string }>;
-    title: string;
-    description: string;
-  }
-
-  const features: Feature[] = [
-    {
-      icon: Shield,
-      title: "Multi-Sig",
-      description: "Segurança avançada com múltiplas assinaturas"
-    },
-    {
-      icon: FileText,
-      title: "Proposals",
-      description: "Gestão transparente de propostas"
-    },
-    {
-      icon: Users,
-      title: "Protocol",
-      description: "Governança descentralizada"
-    }
-  ];
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Grid Pattern Background */}
-      <GridPattern
-        width={80}
-        height={80}
-        x={-1}
-        y={-1}
-        className="[mask-image:radial-gradient(600px_circle_at_center,white,transparent)] opacity-10"
-      />
+    <div className="min-h-screen bg-white flex items-center justify-center p-6">
       <motion.div
-        className="w-full max-w-4xl mx-auto text-center"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
+        className="w-full max-w-2xl mx-auto text-center"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
       >
         {/* Logo e Título Principal */}
-        <motion.div variants={itemVariants} className="mb-16">
-          <h1 className="text-7xl md:text-8xl font-light text-blue-400 mb-2 tracking-wider">
-            0X
-          </h1>
-          <p className="text-slate-400 text-lg font-light tracking-wide">
-            Multi-sig Proposal Protocol
-          </p>
-        </motion.div>
+        <div className="mb-12">
+          <motion.h1 
+            className="text-6xl md:text-7xl font-extralight text-slate-900 mb-4 tracking-tight"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.2 }}
+          >
+            0xMPP
+          </motion.h1>
+          <motion.p 
+            className="text-slate-600 text-lg font-light tracking-wide"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            Multi-signature Proposal Protocol
+          </motion.p>
+        </div>
 
         {/* Botão de Entrada */}
-        <motion.div variants={itemVariants}>
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+        >
           <Button
             onClick={handleEnterGovernance}
             size="lg"
-            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 font-medium rounded-lg transition-colors duration-200 group"
+            className="bg-slate-900 hover:bg-slate-800 text-white px-8 py-4 text-base font-medium rounded-full transition-all duration-300 group shadow-lg hover:shadow-xl"
           >
-            Entrar na Governança
-            <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            Acessar Protocolo
+            <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Button>
         </motion.div>
 
-
+        {/* Indicador sutil */}
+        <motion.div 
+          className="mt-16 text-xs text-slate-400 font-light"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1 }}
+        >
+          Governança descentralizada simplificada
+        </motion.div>
       </motion.div>
     </div>
   );
