@@ -1,0 +1,147 @@
+.proposals-list {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
+}
+
+.proposals-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.proposals-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.no-proposals {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.no-proposals p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+  margin: 10px 0;
+}
+
+.proposals-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.proposal-card {
+  background: #2c3e50;
+  color: white;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.proposal-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.proposal-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.progress-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.progress-segment {
+  height: 12px;
+  flex: 1;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.progress-segment.completed {
+  background: #27ae60;
+}
+
+.progress-segment.pending {
+  background: white;
+  opacity: 0.3;
+}
+
+.proposal-stats {
+  font-size: 0.9rem;
+  color: #bdc3c7;
+  text-align: right;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.action-button {
+  padding: 16px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.create-button {
+  background: #27ae60;
+  color: white;
+}
+
+.create-button:hover {
+  background: #2ecc71;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+}
+
+.scan-button {
+  background: #3498db;
+  color: white;
+}
+
+.scan-button:hover {
+  background: #5dade2;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+}
+
+@media (max-width: 480px) {
+  .proposals-container {
+    padding: 0 10px;
+  }
+  
+  .proposals-title {
+    font-size: 2rem;
+  }
+  
+  .proposal-card {
+    padding: 15px;
+  }
+  
+  .action-buttons {
+    gap: 10px;
+  }
+}
